@@ -24,6 +24,8 @@ namespace VetCare.Abstracciones.Modelos
 
         public DateTime FechaHora { get; set; }
 
+        public DateTime? FechaAtencion { get; set; }
+
         public int DuracionMin { get; set; } = 30;
 
         [Required]

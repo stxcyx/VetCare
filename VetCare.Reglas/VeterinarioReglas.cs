@@ -10,22 +10,23 @@ public class VeterinarioReglas : IVeterinarioReglas
 
     private readonly IVeterinarioDA _da;
 
-    //HU-12 CA-02: el código de colegiado es único
+    public VeterinarioReglas(IVeterinarioDA da)
+    {
+        _da = da;
+    }
+
+    // HU-12 CA-02: el código de colegiado es único
 
     public async Task<string?> ValidarCodigoUnicoAsync(string codigo, int? veterinarioId = null) =>
         await _da.ExisteCodigoAsync(codigo, veterinarioId) ? MsgCodigoDuplicado : null;
 
-    //Una cuenta de usuario por Vet
+    // Una cuenta de usuario por Vet
 
-    public async Task<String?> ValidarUsuarioUnicoAsync(string usuarioId, int ? veterinarioId = null) =>
+    public async Task<string?> ValidarUsuarioUnicoAsync(string usuarioId, int? veterinarioId = null) =>
         await _da.ExisteUsuarioAsync(usuarioId, veterinarioId) ? MsgUsuarioDuplicado : null;
 
     // RN-06 y HU-15 CA-02: no se elimina un veterinario con citas programadas
 
     public async Task<string?> ValidarEliminacionAsync(int veterinarioId) =>
         await _da.TieneCitasProgramadasAsync(veterinarioId) ? MsgTieneCitas : null;
-
-
-
-
 }

@@ -174,6 +174,9 @@ namespace VetCare.DA.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<DateTime?>("FechaAtencion")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("FechaHora")
                         .HasColumnType("datetime2");
 
@@ -201,7 +204,7 @@ namespace VetCare.DA.Migrations
 
                     b.HasIndex("VeterinarioId");
 
-                    b.ToTable("Citas", (string)null);
+                    b.ToTable("Citas");
                 });
 
             modelBuilder.Entity("VetCare.Abstracciones.Modelos.CitaProducto", b =>
@@ -219,7 +222,7 @@ namespace VetCare.DA.Migrations
 
                     b.HasIndex("ProductoId");
 
-                    b.ToTable("CitaProductos", (string)null);
+                    b.ToTable("CitaProductos");
                 });
 
             modelBuilder.Entity("VetCare.Abstracciones.Modelos.Cliente", b =>
@@ -270,7 +273,7 @@ namespace VetCare.DA.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Clientes", (string)null);
+                    b.ToTable("Clientes");
                 });
 
             modelBuilder.Entity("VetCare.Abstracciones.Modelos.Especie", b =>
@@ -288,7 +291,7 @@ namespace VetCare.DA.Migrations
 
                     b.HasKey("EspecieId");
 
-                    b.ToTable("Especies", (string)null);
+                    b.ToTable("Especies");
                 });
 
             modelBuilder.Entity("VetCare.Abstracciones.Modelos.Mascota", b =>
@@ -335,7 +338,7 @@ namespace VetCare.DA.Migrations
 
                     b.HasIndex("EspecieId");
 
-                    b.ToTable("Mascotas", (string)null);
+                    b.ToTable("Mascotas");
                 });
 
             modelBuilder.Entity("VetCare.Abstracciones.Modelos.Producto", b =>
@@ -382,7 +385,7 @@ namespace VetCare.DA.Migrations
                     b.HasIndex("Nombre", "Categoria")
                         .IsUnique();
 
-                    b.ToTable("Productos", (string)null);
+                    b.ToTable("Productos");
                 });
 
             modelBuilder.Entity("VetCare.Abstracciones.Modelos.Proveedor", b =>
@@ -400,7 +403,7 @@ namespace VetCare.DA.Migrations
 
                     b.HasKey("ProveedorId");
 
-                    b.ToTable("Proveedores", (string)null);
+                    b.ToTable("Proveedores");
                 });
 
             modelBuilder.Entity("VetCare.Abstracciones.Modelos.Veterinario", b =>
@@ -451,7 +454,7 @@ namespace VetCare.DA.Migrations
                     b.HasIndex("UsuarioId")
                         .IsUnique();
 
-                    b.ToTable("Veterinarios", (string)null);
+                    b.ToTable("Veterinarios");
                 });
 
             modelBuilder.Entity("VetCare.DA.ApplicationUser", b =>

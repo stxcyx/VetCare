@@ -71,11 +71,50 @@
                 <div class="col-12 col-md-3">
 
                     <small class="text-muted">
-                        Fecha y hora
+                        Fecha programada
                     </small>
 
                     <p class="fw-bold mb-0">
                         @Model.FechaHora.ToString("dd/MM/yyyy HH:mm")
+                    </p>
+
+                </div>
+
+                <div class="col-12 col-md-3">
+
+                    <small class="text-muted">
+                        Fecha de atención
+                    </small>
+
+                    <p class="fw-bold mb-0">
+
+                        @if (Model.FechaAtencion.HasValue)
+                        {
+                            @Model.FechaAtencion.Value.ToString("dd/MM/yyyy HH:mm")
+                        }
+                        else
+                        {
+                            <span class="text-muted">
+                                No registrada
+                            </span>
+                        }
+
+                    </p>
+
+                </div>
+
+                <div class="col-12 col-md-3">
+
+                    <small class="text-muted">
+                        Estado
+                    </small>
+
+                    <p class="mb-0">
+
+                        <span class="badge bg-success">
+                            Atendida
+                        </span>
+
                     </p>
 
                 </div>
@@ -112,22 +151,6 @@
 
                     <p class="fw-bold mb-0">
                         @Model.Motivo
-                    </p>
-
-                </div>
-
-                <div class="col-12 col-md-6">
-
-                    <small class="text-muted">
-                        Estado
-                    </small>
-
-                    <p class="mb-0">
-
-                        <span class="badge bg-success">
-                            Atendida
-                        </span>
-
                     </p>
 
                 </div>

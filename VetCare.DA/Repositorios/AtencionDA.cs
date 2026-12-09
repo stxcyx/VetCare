@@ -4,7 +4,6 @@ using System.Data;
 using System.Text.Json;
 using VetCare.Abstracciones.Interfaces;
 using VetCare.Abstracciones.Modelos;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace VetCare.DA.Repositorios
 {
@@ -231,6 +230,12 @@ namespace VetCare.DA.Repositorios
 
                 FechaHora = reader.GetDateTime(
                     reader.GetOrdinal("FechaHora")),
+
+                FechaAtencion =
+                    reader["FechaAtencion"] == DBNull.Value
+                        ? null
+                        : reader.GetDateTime(
+                            reader.GetOrdinal("FechaAtencion")),
 
                 DuracionMin = reader.GetInt32(
                     reader.GetOrdinal("DuracionMin")),
